@@ -16,6 +16,12 @@ class SmsReceiver : BroadcastReceiver() {
         val pdus = extras.get("pdus") as? Array<*> ?: return
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+
+        val enabled = prefs.getBoolean("enabled", true)
+        if (!enabled) {
+            return
+        }
+
         val expectedSender = prefs.getString("sender_number", "")
         val expectedMsg = prefs.getString("expected_text", "")
         val replyMsg = prefs.getString("reply_text", "")

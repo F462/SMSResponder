@@ -26,6 +26,26 @@ fun SettingsScreen(context: Context = androidx.compose.ui.platform.LocalContext.
     }
 
     Column(modifier = Modifier.padding(16.dp)) {
+        var enabled by remember {
+            mutableStateOf(prefs.getBoolean("enabled", true))
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("Enable auto-response", style = MaterialTheme.typography.titleMedium)
+            Switch(
+                checked = enabled,
+                onCheckedChange = {
+                    enabled = it
+                    prefs.edit().putBoolean("enabled", enabled).apply()
+                }
+            )
+        }
+
         OutlinedTextField(
             value = sender,
             onValueChange = { sender = it },
