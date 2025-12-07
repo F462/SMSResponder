@@ -15,5 +15,11 @@ object SmsResponder {
 
         val sms = SmsManager.getDefault()
         sms.sendTextMessage(number, null, text, null, null)
+
+        Notifier.showNotification(
+            context,
+            "Auto-reply sent",
+            "Replied to $number"
+        )
     }
 }
